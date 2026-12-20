@@ -1,10 +1,418 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My First Deploy</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA | Cloud Infrastructure</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080b18;
+    color: white;
+    overflow-x: hidden;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+header {
+    width: 100%;
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ffffff12;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #a78bfa;
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #aab0c5;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #a78bfa;
+}
+
+.btn {
+    background: linear-gradient(90deg, #7c3aed, #4f46e5);
+    color: white;
+    padding: 13px 23px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s;
+    display: inline-block;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px #7c3aed55;
+}
+
+.hero {
+    min-height: 650px;
+    padding: 110px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    position: relative;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    background: #6d28d9;
+    filter: blur(180px);
+    opacity: 0.25;
+    right: 10%;
+    top: 10%;
+    z-index: -1;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.tag {
+    color: #a78bfa;
+    border: 1px solid #7c3aed66;
+    padding: 9px 15px;
+    border-radius: 30px;
+    display: inline-block;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 5vw, 65px);
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, #a78bfa, #38bdf8);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: #9ca3af;
+    font-size: 17px;
+    line-height: 1.9;
+    margin-bottom: 35px;
+}
+
+.hero-image {
+    width: 380px;
+    height: 380px;
+    border-radius: 30px;
+    border: 1px solid #8b5cf644;
+    background: linear-gradient(145deg, #171b35, #101426);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 80px #7c3aed22;
+    animation: float 4s ease-in-out infinite;
+}
+
+.hero-image .cloud {
+    font-size: 150px;
+    filter: drop-shadow(0 0 30px #8b5cf6);
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 30px 8%;
+}
+
+.stat {
+    text-align: center;
+    padding: 30px;
+    border: 1px solid #ffffff12;
+    background: #ffffff06;
+    border-radius: 15px;
+}
+
+.stat h2 {
+    color: #a78bfa;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.stat p {
+    color: #9ca3af;
+}
+
+.services {
+    padding: 100px 8%;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.section-description {
+    color: #9ca3af;
+    margin-bottom: 50px;
+    line-height: 1.8;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    padding: 35px;
+    text-align: left;
+    background: #11162a;
+    border: 1px solid #ffffff12;
+    border-radius: 18px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #8b5cf6;
+}
+
+.card .icon {
+    font-size: 35px;
+    margin-bottom: 25px;
+}
+
+.card h3 {
+    margin-bottom: 15px;
+    font-size: 21px;
+}
+
+.card p {
+    color: #9ca3af;
+    line-height: 1.8;
+}
+
+.cta {
+    margin: 50px 8% 100px;
+    padding: 65px 30px;
+    text-align: center;
+    border-radius: 25px;
+    background: linear-gradient(120deg, #4c1d95, #1e3a8a);
+}
+
+.cta h2 {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.cta p {
+    color: #ddd6fe;
+    margin-bottom: 30px;
+}
+
+.cta .btn {
+    background: white;
+    color: #4c1d95;
+}
+
+footer {
+    padding: 30px 8%;
+    text-align: center;
+    border-top: 1px solid #ffffff12;
+    color: #6b7280;
+}
+
+@media (max-width: 800px) {
+    header {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    nav {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 70px;
+    }
+
+    .hero-image {
+        width: 280px;
+        height: 280px;
+    }
+
+    .hero-image .cloud {
+        font-size: 110px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
 </head>
+
 <body>
-    <h1>Hello from Linux Server!</h1>
-    <p>My first deployment using GitHub.</p>
+
+<header>
+    <div class="logo">NEXORA.</div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <a href="#contact" class="btn">Get Started</a>
+</header>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="tag">✦ NEXT GENERATION CLOUD</span>
+
+        <h1>
+            Build Your Future
+            With <span>Cloud Power.</span>
+        </h1>
+
+        <p>
+            Powerful cloud infrastructure designed for
+            developers, businesses and ambitious ideas.
+            Fast, secure and always available.
+        </p>
+
+        <a href="#services" class="btn">Explore Services →</a>
+
+    </div>
+
+    <div class="hero-image">
+        <div class="cloud">☁</div>
+    </div>
+
+</section>
+
+<section class="stats">
+
+    <div class="stat">
+        <h2>99.9%</h2>
+        <p>Uptime Guarantee</p>
+    </div>
+
+    <div class="stat">
+        <h2>24/7</h2>
+        <p>Technical Support</p>
+    </div>
+
+    <div class="stat">
+        <h2>100+</h2>
+        <p>Happy Projects</p>
+    </div>
+
+</section>
+
+<section class="services" id="services">
+
+    <h2 class="section-title">Our Services</h2>
+
+    <p class="section-description">
+        Everything you need to power your digital world.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">☁️</div>
+            <h3>Cloud Servers</h3>
+            <p>
+                High-performance cloud servers
+                built for speed, reliability and growth.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔒</div>
+            <h3>Security</h3>
+            <p>
+                Protect your infrastructure with
+                modern security and reliable systems.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">⚡</div>
+            <h3>High Performance</h3>
+            <p>
+                Optimize your applications with
+                powerful and scalable resources.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="cta" id="contact">
+
+    <h2>Ready to Build Something Great?</h2>
+
+    <p>
+        Start your cloud journey today.
+        Your next big idea deserves powerful infrastructure.
+    </p>
+
+    <a href="mailto:hello@example.com" class="btn">
+        Contact Us →
+    </a>
+
+</section>
+
+<footer id="about">
+    © 2026 NEXORA. All rights reserved.
+</footer>
+
 </body>
 </html>
