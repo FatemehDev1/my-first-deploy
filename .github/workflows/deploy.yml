@@ -33,3 +33,18 @@ jobs:
             'cd /opt/my-first-deploy &&
              git pull --ff-only origin main &&
              cp index.html /var/www/html/index.html'
+
+      - name: Health Check
+        env:
+          HOST: ${{ secrets.SERVER_HOST }}
+          PORT: ${{ secrets.SERVER_PORT }}
+          SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.SERVER_KNOWN_HOSTS }}
+
+        run: |
+          ssh -i ~/.ssh/id_ed25519 \
+            -p "$PORT" \
+            "$USER@$HOST" \
+            'systemctl is-active --quiet nginx &&
+             curl -fsS http://localhost > /dev/null &&
+             echo "Health Check Passed!"'
