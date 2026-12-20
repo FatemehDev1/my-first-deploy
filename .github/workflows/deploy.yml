@@ -36,6 +36,7 @@ jobs:
 
       - name: Health Check
         env:
+          USER: ${{ secrets.SERVER_USER }}
           HOST: ${{ secrets.SERVER_HOST }}
           PORT: ${{ secrets.SERVER_PORT }}
           SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
